@@ -34,6 +34,8 @@ This guide follows a safe sequence: install, configure a profile, run read-only 
 
 **Python 3.12** is recommended. `requires-python >=3.10` only declares the minimum compatibility floor.
 
+Starting with 0.1.12, Windows uses `psutil` for local IPv4 lookup and no longer needs to compile `netifaces`. Run `chatdns ip --type local` to check local addresses without cloud credentials.
+
 Install the stable package:
 
 ```bash
