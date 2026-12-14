@@ -477,32 +477,12 @@ async def _get_public_ip(timeout: int = 10):
 
 
 def _get_local_ip(local_ip_cidr=None):
-    import ipaddress
-    import netifaces
+    from .local_ip import local_ip_candidates
 
-    candidates = []
-    network = None
-    if local_ip_cidr:
-        try:
-            network = ipaddress.ip_network(local_ip_cidr, strict=False)
-        except ValueError as exc:
-            raise click.ClickException(f"无效的网段格式: {local_ip_cidr}") from exc
-
-    for iface in netifaces.interfaces():
-        if iface == "lo":
-            continue
-        addrs = netifaces.ifaddresses(iface)
-        for addr_info in addrs.get(netifaces.AF_INET, []):
-            ip = addr_info["addr"]
-            if ip.startswith("127."):
-                continue
-            if network is not None:
-                if ipaddress.ip_address(ip) in network:
-                    candidates.append(ip)
-                continue
-            if ip.startswith(("192.168.", "10.", "172.", "100.")):
-                candidates.append(ip)
-
+    try:
+        candidates = local_ip_candidates(local_ip_cidr)
+    except ValueError as exc:
+        raise click.ClickException(f"无效的网段格式: {local_ip_cidr}") from exc
     return candidates[0] if candidates else None
 
 

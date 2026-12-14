@@ -22,6 +22,8 @@ ChatDNS 是 ChatArch 的 DNS、DDNS 与 ACME DNS-01 证书工具。它统一 Ali
 
 推荐使用 **Python 3.12**；包元数据中的 `>=3.10` 只表示最低兼容版本，不会把环境固定到 Python 3.10。
 
+从 0.1.12 起，Windows 上的本地 IPv4 查询和 DDNS 使用 `psutil`，无需编译 `netifaces`。
+
 ```bash
 uv venv --python 3.12
 uv pip install ChatDNS

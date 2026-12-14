@@ -22,6 +22,8 @@ ChatDNS is ChatArch's DNS, DDNS, and ACME DNS-01 certificate tool. It presents o
 
 **Python 3.12** is recommended. The package metadata value `>=3.10` is only the minimum compatibility floor; it does not pin an environment to Python 3.10.
 
+Starting with 0.1.12, local IPv4 lookup and DDNS on Windows use `psutil`. Windows installations no longer need to compile `netifaces`.
+
 ```bash
 uv venv --python 3.12
 uv pip install ChatDNS

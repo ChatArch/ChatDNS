@@ -8,10 +8,10 @@
 """
 
 import asyncio
-import ipaddress
 from typing import Optional, Dict, Any, Union
 
 from .logging_utils import setup_logger
+from .local_ip import local_ip_candidates
 from .utils import create_dns_client, DNSClientType
 
 IP_CHECK_TIMEOUT = 10                    # IP检查超时时间（秒）
@@ -100,39 +100,7 @@ class DynamicIPUpdater:
     def get_local_ip(self) -> Optional[str]:
         """获取局域网IP地址"""
         try:
-            # 获取所有网络接口
-            import netifaces
-            interfaces = netifaces.interfaces()
-            candidates = []
-
-            for iface in interfaces:
-                # 排除 lo 接口
-                if iface == 'lo':
-                    continue
-                    
-                addrs = netifaces.ifaddresses(iface)
-                if netifaces.AF_INET in addrs:
-                    for addr_info in addrs[netifaces.AF_INET]:
-                        ip = addr_info['addr']
-                        # 排除回环地址
-                        if ip.startswith('127.'):
-                            continue
-                        
-                        # 如果指定了网段，进行过滤
-                        if self.local_ip_cidr:
-                            try:
-                                network = ipaddress.ip_network(self.local_ip_cidr, strict=False)
-                                if ipaddress.ip_address(ip) in network:
-                                    candidates.append(ip)
-                            except ValueError:
-                                self.logger.warning(f"无效的网段格式: {self.local_ip_cidr}")
-                                continue
-                        else:
-                            # 如果没有指定网段，优先选择常见的局域网网段
-                            # 192.168.x.x, 10.x.x.x, 172.16.x.x - 172.31.x.x
-                            # 以及常见的 VPN/Tailscale 网段如 100.x.x.x
-                            if ip.startswith(('192.168.', '10.', '172.', '100.')):
-                                candidates.append(ip)
+            candidates = local_ip_candidates(self.local_ip_cidr)
             
             if not candidates:
                 self.logger.warning("未找到合适的局域网IP")
@@ -143,6 +111,9 @@ class DynamicIPUpdater:
             
             return candidates[0]
             
+        except ValueError:
+            self.logger.warning(f"无效的网段格式: {self.local_ip_cidr}")
+            return None
         except Exception as e:
             self.logger.error(f"获取局域网IP失败: {e}")
             return None

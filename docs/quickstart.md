@@ -34,6 +34,8 @@
 
 推荐使用 **Python 3.12**；`requires-python >=3.10` 只表示最低兼容版本。
 
+Windows 从 0.1.12 起使用 `psutil` 读取本地 IPv4 地址，无需编译 `netifaces`。安装后可用 `chatdns ip --type local` 检查网卡地址，无需配置云账号。
+
 安装稳定版：
 
 ```bash

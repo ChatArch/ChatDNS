@@ -8,13 +8,13 @@ from chatdns.cli import main
 
 
 def test_version():
-    assert chatdns.__version__ == "0.1.11"
+    assert chatdns.__version__ == "0.1.12"
 
 
 def test_cli_version():
     result = CliRunner().invoke(main, ["--version"])
     assert result.exit_code == 0, result.output
-    assert "ChatDNS, version 0.1.11" in result.output
+    assert "ChatDNS, version 0.1.12" in result.output
 
 
 def test_cli_help_lists_tree_option():
@@ -86,8 +86,8 @@ def test_documentation_uses_case_sensitive_pages_path():
     root = Path(__file__).resolve().parents[1]
     expected = "https://arch.gh.wzhecnu.cn/ChatDNS/"
 
-    assert f'Documentation = "{expected}"' in (root / "pyproject.toml").read_text()
-    assert f"site_url: {expected}" in (root / "mkdocs.yml").read_text()
+    assert f'Documentation = "{expected}"' in (root / "pyproject.toml").read_text(encoding="utf-8")
+    assert f"site_url: {expected}" in (root / "mkdocs.yml").read_text(encoding="utf-8")
 
 
 def test_public_api_exports_dns_helpers():

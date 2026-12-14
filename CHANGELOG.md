@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12 - 2026-12-15
+
+- Use `psutil` for Windows IPv4 discovery to avoid compiling `netifaces` on Python 3.12. Local IP and DDNS commands share the same address and CIDR filters. Other platforms retain `netifaces`.
+
 ## 0.1.10 - 2026-08-12
 
 - Add the MkDocs Material emoji renderer baseline so Material icon shorthand cannot leak into generated/live docs.
